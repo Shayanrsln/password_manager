@@ -20,15 +20,13 @@ def sql_tbl(conn):
         )
     """)
 
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS passwords(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            usrid INTEGER,
-            app_name TEXT,
-            pass TEXT,
-            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (usrid) REFERENCES users(id)
-        )
+    cursor.execute("""CREATE TABLE IF NOT EXISTS passwords(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    usrid INTEGER,
+    app_name TEXT,
+    pass TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (usrid) REFERENCES users(id))
     """)
 
     conn.commit()

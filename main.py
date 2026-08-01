@@ -46,10 +46,10 @@ def passwords():
 
     app_name = input("whats ur app name?: ")
     password = input("enter password: ")
-
+    lwername = app_name.lower()
     conn.execute(
         "INSERT INTO passwords(usrid, app_name, pass) VALUES(?, ?, ?)",
-        (user_id, app_name, password)
+        (user_id, lwername, password)
     )
     conn.commit()
 
@@ -64,3 +64,42 @@ def all_passwords():
     result = ress.fetchall()
     if len(result) == 0:
         print("no password Stored!!!")
+
+def update_password():
+    userid = verify_revision()
+
+    if userid is None:
+        return
+
+    input_app_name = input("What's the app you want to change?: ").strip().lower()
+    new_pass = input("Enter new password: ")
+    confirm = input("Confirm new password: ")
+
+    if new_pass != confirm:
+        print("Passwords do not match!")
+        return
+
+    # بررسی وجود برنامه
+    cur = conn.execute(
+        "SELECT * FROM passwords WHERE usrid = ? AND app_name = ?",
+        (userid, input_app_name)
+    )
+
+    if cur.fetchone() is None:
+        print("App not found!")
+        return
+
+    # آپدیت رمز
+    cur = conn.execute(
+        "UPDATE passwords SET pass = ? WHERE usrid = ? AND app_name = ?",
+        (new_pass, userid, input_app_name)
+    )
+
+    conn.commit()
+
+    if cur.rowcount > 0:
+        print("Password changed successfully!")
+    else:
+        print("Password was not updated.")
+
+
