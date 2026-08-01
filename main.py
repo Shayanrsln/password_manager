@@ -1,8 +1,15 @@
 # password manager
 from create_Db import con
-
+import time
+#connection
 conn = con()
 
+
+def type_print(text, delay=0.04):
+    for char in text:
+        print(char, end="", flush=True)
+        time.sleep(delay)
+    print()
 
 def add_users():
     x = input("whats ur name? : ")
@@ -55,16 +62,31 @@ def passwords():
 
     print("Password saved successfully")
 
+# def all_passwords():
+    # user_id = verify_revision()
+
+    # ress = conn.execute("SELECT app_name,pass FROM passwords where usrid = ?",(user_id,))
+
+
+    # result = ress.fetchall()
+    # if len(result) == 0:
+    #     print("no password Stored!!!")
 def all_passwords():
     user_id = verify_revision()
 
-    ress = conn.execute("SELECT app_name,pass FROM passwords where usrid = ?",(user_id,))
+    if user_id is None:
+        return
 
-
+    ress = conn.execute(
+        "SELECT app_name, pass FROM passwords WHERE usrid = ?",(user_id,))
     result = ress.fetchall()
+
     if len(result) == 0:
         print("no password Stored!!!")
-
+        return
+    
+    for app, password in result:
+        print(f"App: {app} | Password: {password}")
 def update_password():
     userid = verify_revision()
 
@@ -103,3 +125,52 @@ def update_password():
         print("Password was not updated.")
 
 
+def delete_account():
+    userid = verify_revision()
+    print("\n if u confirm your account permanently deleted and all data has been removed!!!")
+    confrim = input("are you sure ?(Y/n): ")
+    conflower = confrim.lower()
+    if conflower == "y" :
+        conn.execute("DELETE FROM users WHERE id = ?",(userid,))
+        conn.commit()
+        type_print("deleting....  40%")
+        time.sleep(5)
+        type_print("deleting....  80%")
+        time.sleep(5)
+        type_print("deleting succsefully")
+        print("\n GoodBYE!")
+    else:
+        return
+
+
+
+
+def delete_row():
+    userid = verify_revision()
+
+    ress = conn.execute(
+        "SELECT id, app_name FROM passwords WHERE usrid = ?",(userid,))
+    result = ress.fetchall()
+
+    if not result:
+        print("No password stored!")
+        return
+
+    print("\nYour passwords:")
+    print("----------------")
+
+    for row in result:
+        print(f"ID: {row[0]}  |  App: {row[1]}")
+
+    print("----------------")
+
+    which = int(input("Enter ID you want to delete: "))
+
+    cur = conn.execute(
+        "DELETE FROM passwords WHERE id = ? AND usrid = ?",(which, userid))
+    conn.commit()
+
+    if cur.rowcount:
+        type_print("Delete DONE!!")
+    else:
+        print("ID not found!")

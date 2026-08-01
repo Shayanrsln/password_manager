@@ -26,8 +26,10 @@ def sql_tbl(conn):
     app_name TEXT,
     pass TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (usrid) REFERENCES users(id))
-    """)
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (usrid)
+        REFERENCES users(id)
+        ON DELETE CASCADE)""")
 
     conn.commit()
 
