@@ -1,6 +1,7 @@
 # password manager
 from create_Db import con
 import time
+import getpass
 #connection
 conn = con()
 def type_print(text, delay=0.04):
@@ -29,7 +30,7 @@ def verify_revision():
     print("\n========== LOGIN ==========")
 
     username = input("👤 Username: ")
-    password = input("🔑 Password: ")
+    password = getpass.getpass("🔑 Password: ")
 
     res = conn.execute(
         "SELECT id, password FROM users WHERE name = ?",
