@@ -2,6 +2,7 @@
 from create_Db import con
 import time
 import getpass
+from validator import password_validator
 #connection
 conn = con()
 def type_print(text, delay=0.04):
@@ -10,21 +11,63 @@ def type_print(text, delay=0.04):
         time.sleep(delay)
     print()
 
+def clear_screen():
+    print("\033[H\033[J", end="")
 
 def add_users():
-    print("\n========== CREATE ACCOUNT ==========")
 
-    x = input("👤 Username: ")
-    y = input("🔑 Password: ")
+    clear_screen()
 
-    conn.execute(
-        "INSERT INTO users(name, password) VALUES(?, ?)",
-        (x, y)
-    )
+    print("╔══════════════════════════════╗")
+    print("║       CREATE ACCOUNT         ║")
+    print("╚══════════════════════════════╝")
 
-    conn.commit()
+    username = input("\n👤 Username: ")
 
-    type_print("\n✓ Account created successfully!")
+
+    while True:
+
+        clear_screen()
+
+        print("╔══════════════════════════════╗")
+        print("║       CREATE ACCOUNT         ║")
+        print("╚══════════════════════════════╝")
+
+        print(f"\n👤 Username: {username}")
+
+        print("\n🔐 MASTER password")
+        print("   ✓ 8+ characters")
+        print("   ✓ Uppercase letter")
+        print("   ✓ Number")
+        print("   ✓ Symbols")
+        password = input("\n🔑 Password: ")
+
+
+        if password_validator(password):
+            conn.execute(
+                "INSERT INTO users(name,password) VALUES(?,?)",
+                (username,password)
+            )
+
+            conn.commit()
+
+            clear_screen()
+            print("✓ Account created successfully!")
+
+            time.sleep(2)
+            clear_screen()
+
+            return True
+
+
+        else:
+
+            clear_screen()
+
+            print("❌ Password too weak!")
+            print("Please try again...")
+
+            time.sleep(2)
 
 def verify_revision():
     print("\n========== LOGIN ==========")
