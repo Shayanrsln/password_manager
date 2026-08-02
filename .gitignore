@@ -1,3 +1,5 @@
 database.DB
 test.html
 __pycache__/
+ts/
+*.zip
