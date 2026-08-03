@@ -1,20 +1,16 @@
-import time
 from functions import (
     add_users,
     passwords,
     all_passwords,
     update_password,
     delete_account,
-    delete_row
+    delete_row,
+    type_print
 )
 
 
 
-def type_print(text, delay=0.04):
-    for char in text:
-        print(char, end="", flush=True)
-        time.sleep(delay)
-    print()
+
 
 
 def menu():
@@ -30,7 +26,8 @@ def menu():
 4. Update password
 5. Delete password
 6. Delete account
-7. Exit
+7. Password gen
+8. Exit
 
 ==============================
 """)

@@ -163,7 +163,7 @@ For real-world usage, improvements should include:
 Planned features:
 
 - [ ] Password encryption
-- [ ] Password generator
+- [x] Password generator
 - [ ] Search passwords
 - [ ] Better terminal UI
 - [ ] Export / Import backup
