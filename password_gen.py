@@ -5,22 +5,21 @@ import re
 #strengh checker
 # ...
 
+def generator():
 # password Generator
-password = ""
+    password = ""
 
 
 #lists
-listupper = "QWERTYUIOPASDFGHJKLZXCVBNM"
-listlower = "qwertyuiopasdfghjklzxcvbnm"
-listnum = "123456789"
-sym = "!@#$%^&*()-"
-#spliter
-
-def generator():
-
+    listupper = "QWERTYUIOPASDFGHJKLZXCVBNM"
+    listlower = "qwertyuiopasdfghjklzxcvbnm"
+    listnum = "123456789"
+    sym = "!@#$%^&*()-"
     try:
         pass_len = int(input("how many character u wand ?(numbers ONLY!!): "))
         pass_ask = input("what u wanna add? hint:up/low/num/sym: ")
+
+#spliter
         check = pass_ask.split("/")
 
         lists = ""
@@ -54,4 +53,3 @@ def generator():
     except IndexError:
         print("maybe wrong answer")
         generator()
-generator()

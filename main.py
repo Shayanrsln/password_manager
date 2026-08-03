@@ -1,3 +1,4 @@
+from password_gen import generator
 from functions import (
     add_users,
     passwords,
@@ -53,6 +54,9 @@ def menu():
             delete_account()
 
         elif choice == "7":
+            generator()
+
+        elif choice == "8":
             type_print("\nGoodbye!")
             break
 
