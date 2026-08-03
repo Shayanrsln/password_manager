@@ -1,5 +1,4 @@
 # ----- Password Generator -----
-
 import random
 import re
 
@@ -72,7 +71,7 @@ def generator():
         fill = password.join(a)
 
         print("\n========== ✅ GENERATED PASSWORD ==========\n")
-        print(f"🔑 {fill}\n")
+        print(f"🔑:{fill}\n")
 
     except ValueError:
         print("\n❌ Password length must be a number.\n")

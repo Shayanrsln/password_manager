@@ -185,7 +185,9 @@ A learning project focused on:
 - Software structure
 
 ---
-
+# ACCKNOWLEDGEMENT
+- Special thanks to my suppervisor *amirhoosein ranjbar* 
+---
 #  License
 
 This project is open-source and available for educational purposes.
